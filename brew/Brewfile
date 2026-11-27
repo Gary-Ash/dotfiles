@@ -2,8 +2,6 @@
 brew "abseil"
 # Open-source formatting library for C++
 brew "fmt"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@78"
 # Unicode conversion routines, fast
 brew "simdutf"
 # WHATWG-compliant and fast URL parser written in modern C++
@@ -86,6 +84,8 @@ brew "googletest"
 brew "hdrhistogram_c"
 # Performance-portable, length-agnostic SIMD with runtime dispatch
 brew "highway"
+# C/C++ and Java libraries for Unicode and globalization
+brew "icu4c@78"
 # JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
 # Open h.265 video codec implementation

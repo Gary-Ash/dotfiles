@@ -18,7 +18,7 @@
                <BreakpointActionProxy
                   ActionExtensionID = "Xcode.BreakpointAction.ShellCommand">
                   <ActionContent
-                     command = "/opt/bin/geedbla/wtf-autolayout.py"
+                     command = "/opt/geedbla/scripts/wtf-autolayout.py"
                      arguments = "@(NSString *)[(id)$arg2 description]@"
                      waitUntilDone = "NO">
                   </ActionContent>

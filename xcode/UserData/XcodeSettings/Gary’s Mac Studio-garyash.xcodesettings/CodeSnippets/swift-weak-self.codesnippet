@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>IDECodeSnippetCompletionPrefix</key>
-	<string>swift-didbecomeactive</string>
+	<string>cweaks</string>
 	<key>IDECodeSnippetCompletionScopes</key>
 	<array>
 		<string>CodeBlock</string>
 	</array>
 	<key>IDECodeSnippetContents</key>
-	<string>NotificationCenter.default.addObserver(self, selector: #selector(&lt;#selector#&gt;), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)</string>
+	<string>[weak self] </string>
 	<key>IDECodeSnippetIdentifier</key>
-	<string>DA8B025D-2EEA-4917-98FA-6ED8DCA1ED2B</string>
+	<string>7E9418C1-1C6F-4269-9C81-5F4C496BDE92</string>
 	<key>IDECodeSnippetLanguage</key>
 	<string>Xcode.SourceCodeLanguage.Swift</string>
 	<key>IDECodeSnippetSummary</key>
-	<string>UIApplicationDidBecomeActiveNotification observer snippet for Swift</string>
+	<string>Capture a weak self</string>
 	<key>IDECodeSnippetTitle</key>
-	<string>Swift add DidBecomeActive notification observer</string>
+	<string>Swift Weak self</string>
 	<key>IDECodeSnippetUserSnippet</key>
 	<true/>
 	<key>IDECodeSnippetVersion</key>

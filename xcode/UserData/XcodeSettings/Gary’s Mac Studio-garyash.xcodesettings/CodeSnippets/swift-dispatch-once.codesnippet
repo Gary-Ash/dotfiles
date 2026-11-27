@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>IDECodeSnippetCompletionPrefix</key>
-	<string>swiftdispatchafter</string>
+	<string>swiftdispatchonce</string>
 	<key>IDECodeSnippetCompletionScopes</key>
 	<array>
-		<string>CodeBlock</string>
+		<string>ClassImplementation</string>
 	</array>
 	<key>IDECodeSnippetContents</key>
-	<string>DispatchQueue.main.asyncAfter(deadline: .now() + &lt;#time#&gt;) {
-  &lt;#code#&gt;
-}</string>
+	<string>let &lt;#name#&gt;: &lt;#type#&gt; = {
+  return &lt;#code#&gt;
+}()</string>
 	<key>IDECodeSnippetIdentifier</key>
-	<string>80B6AA57-C58F-4B87-9C34-68469992CD0A</string>
+	<string>7E57ADC5-F0B2-4AD8-B879-238EBFE8957D</string>
 	<key>IDECodeSnippetLanguage</key>
 	<string>Xcode.SourceCodeLanguage.Swift</string>
 	<key>IDECodeSnippetTitle</key>
-	<string>swiftdispatchafter</string>
+	<string>Swift Dispatch Once</string>
 	<key>IDECodeSnippetUserSnippet</key>
 	<true/>
 	<key>IDECodeSnippetVersion</key>

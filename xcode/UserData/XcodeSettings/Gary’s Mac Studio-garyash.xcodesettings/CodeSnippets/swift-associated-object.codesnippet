@@ -3,24 +3,35 @@
 <plist version="1.0">
 <dict>
 	<key>IDECodeSnippetCompletionPrefix</key>
-	<string>swift-prop</string>
+	<string>swiftassociatedobject</string>
 	<key>IDECodeSnippetCompletionScopes</key>
 	<array>
 		<string>ClassImplementation</string>
 	</array>
 	<key>IDECodeSnippetContents</key>
-	<string>    var &lt;# name #&gt; : &lt;# type #&gt; {
-        get { return &lt;# varName #&gt; }
-        set { &lt;# varName #&gt; = value }
-    }</string>
+	<string>private struct AssociatedKeys {
+    static var &lt;#name#&gt; = "&lt;#name#&gt;"
+  }
+
+  var &lt;#name#&gt;: String? {
+    get {
+      return objc_getAssociatedObject(self, &amp;AssociatedKeys.&lt;#name#&gt;) as? String
+    }
+
+    set {
+      if let newValue = newValue {
+        objc_setAssociatedObject(self, &amp;AssociatedKeys.&lt;#name#&gt;, newValue as String?,
+          .OBJC_ASSOCIATION_RETAIN_NONATOMIC
+        )
+      }
+    }
+  }</string>
 	<key>IDECodeSnippetIdentifier</key>
-	<string>3759C0E1-EAE1-4321-88CD-54F1EEF38E90</string>
+	<string>8F683F39-CAF9-4C8F-A82C-E990F83ABECF</string>
 	<key>IDECodeSnippetLanguage</key>
 	<string>Xcode.SourceCodeLanguage.Swift</string>
 	<key>IDECodeSnippetTitle</key>
-	<key>IDECodeSnippetSummary</key>
-	<string>Auto-Create property stub</string>
-	<string>AutoProperty</string>
+	<string>Swift Associated Object</string>
 	<key>IDECodeSnippetUserSnippet</key>
 	<true/>
 	<key>IDECodeSnippetVersion</key>

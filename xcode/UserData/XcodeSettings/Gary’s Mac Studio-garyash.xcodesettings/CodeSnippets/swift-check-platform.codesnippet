@@ -3,21 +3,25 @@
 <plist version="1.0">
 <dict>
 	<key>IDECodeSnippetCompletionPrefix</key>
-	<string>statv</string>
+	<string>swiftcheckplatform</string>
 	<key>IDECodeSnippetCompletionScopes</key>
 	<array>
 		<string>All</string>
 	</array>
 	<key>IDECodeSnippetContents</key>
-	<string>@State private var &lt;#variable name#&gt;</string>
+	<string>#if os(iOS) || os(tvOS)
+    &lt;#code#&gt;
+#elseif os(watchOS)
+    &lt;#code#&gt;
+#elseif os(OSX)
+    &lt;#code#&gt;
+#endif</string>
 	<key>IDECodeSnippetIdentifier</key>
-	<string>363FDFA6-EC49-41B6-A190-5A1745E48DA6</string>
+	<string>89D8ABD7-A0CB-45D6-B354-6BC718E2955A</string>
 	<key>IDECodeSnippetLanguage</key>
 	<string>Xcode.SourceCodeLanguage.Swift</string>
-	<key>IDECodeSnippetSummary</key>
-	<string>Stub to declare a private @State variable</string>
 	<key>IDECodeSnippetTitle</key>
-	<string>State variable declaration</string>
+	<string>Swift Check Platform</string>
 	<key>IDECodeSnippetUserSnippet</key>
 	<true/>
 	<key>IDECodeSnippetVersion</key>

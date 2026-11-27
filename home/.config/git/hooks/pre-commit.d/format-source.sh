@@ -14,7 +14,7 @@ set -uo pipefail
 #
 # Author   :  Gary Ash <gary.ash@icloud.com>
 # Created  :   8-Feb-2026  3:37pm
-# Modified :  11-Nov-2026  8:40pm
+# Modified :  27-Nov-2026  4:29pm
 #
 # Copyright © 2026 By Gary Ash All rights reserved.
 #*****************************************************************************************
@@ -22,6 +22,9 @@ set -uo pipefail
 readonly SWIFT_FILES='\.swift$'
 readonly OBJC_FILES='\.(m|mm|pch|h|hh)$'
 readonly C_FILES='\.(hpp|hxx|c|cc|cpp|cxx|cs|jav|java)$'
+readonly PERL_FILES='\.(pl|pm|t)$'
+readonly PYTHON_FILES='\.(py|pyi)$'
+readonly SHELL_FILES='\.(sh|bash|zsh)$'
 
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pre-commit.XXXXXX")" || exit 0
 trap 'rm -rf "${WORK_DIR}"' EXIT
@@ -62,14 +65,15 @@ format_file() {
 		command -v uncrustify >/dev/null || return 1
 		uncrustify --replace --no-backup -c "${HOME}/.config/.uncrustify" "${file}" &>/dev/null
 	else
-		read -r line <"${file}" || return 1
-		if [[ ${line} =~ ^\#\!.*perl ]]; then
+		# a file without a newline still sets line, an empty one leaves only the extension
+		read -r line <"${file}" || true
+		if [[ ${file} =~ ${PERL_FILES} || ${line} =~ ^\#\!.*perl ]]; then
 			command -v perltidy >/dev/null || return 1
 			perltidy -b -bext='/' --profile="${HOME}/.config/perltidy/perltidyrc" "${file}" &>/dev/null
-		elif [[ ${line} =~ ^\#\!.*python ]]; then
-			command -v black >/dev/null || return 1
-			black --config "${HOME}/.config/black" --quiet "${file}" &>/dev/null
-		elif [[ ${line} =~ ^\#\!.*(bash|zsh|sh)$ ]]; then
+		elif [[ ${file} =~ ${PYTHON_FILES} || ${line} =~ ^\#\!.*python ]]; then
+			command -v ruff >/dev/null || return 1
+			ruff format --quiet "${file}" &>/dev/null
+		elif [[ ${file} =~ ${SHELL_FILES} || ${line} =~ ^\#\!.*(bash|zsh|sh)$ ]]; then
 			command -v shfmt >/dev/null || return 1
 			shfmt -i 0 -s -ci -w "${file}" &>/dev/null
 		else

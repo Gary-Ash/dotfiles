@@ -3,29 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>IDECodeSnippetCompletionPrefix</key>
-	<string>trycatch</string>
+	<string>vitrigger</string>
 	<key>IDECodeSnippetCompletionScopes</key>
 	<array>
-		<string>CodeBlock</string>
+		<string>CodeExpression</string>
 	</array>
 	<key>IDECodeSnippetContents</key>
-	<string>do {
-      try &lt;#code#&gt;
-} 
-catch &lt;#errortype#&gt; {
-    &lt;#code#&gt;
-}
-catch &lt;#errortype#&gt; {
-    &lt;#code#&gt;
-}</string>
+	<string>.onAppear { self.viewInspectorHook?(self) }</string>
 	<key>IDECodeSnippetIdentifier</key>
-	<string>346D0D22-46F9-4BB1-AACB-82574540A27E</string>
+	<string>5793D076-B471-4FE5-875C-8110C10EADA4</string>
 	<key>IDECodeSnippetLanguage</key>
 	<string>Xcode.SourceCodeLanguage.Swift</string>
 	<key>IDECodeSnippetSummary</key>
-	<string>Do try block snd catch</string>
+	<string>Trigger hook to test SwiftUI State or Environment update.</string>
 	<key>IDECodeSnippetTitle</key>
-	<string>trycatch</string>
+	<string>SwiftUI ViewInspector Hook Trigger (Jon Reid)</string>
 	<key>IDECodeSnippetUserSnippet</key>
 	<true/>
 	<key>IDECodeSnippetVersion</key>

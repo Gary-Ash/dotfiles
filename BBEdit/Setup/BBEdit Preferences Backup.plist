@@ -475,7 +475,7 @@
 		<integer>1</integer>
 	</dict>
 	<key>NextAutoSaveCheckTime</key>
-	<integer>2044858168</integer>
+	<integer>2051149123</integer>
 	<key>OFBNIncludeGitIgnoredFiles</key>
 	<true/>
 	<key>Open Editing Windows</key>
@@ -563,7 +563,7 @@
 	<key>StripTrailingWhitespace_Unix Shell Script</key>
 	<true/>
 	<key>SupportFileCheckedForAppVersion:Read Me.txt</key>
-	<string>451000031</string>
+	<string>451000034</string>
 	<key>UseAttachmentScripts</key>
 	<true/>
 	<key>UserDeclinedSandboxAccess</key>
