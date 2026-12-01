@@ -6,7 +6,7 @@
 #
 # Author   :  Gary Ash <gary.ash@icloud.com>
 # Created  :  24-Mar-2026  3:30pm
-# Modified :  20-Aug-2026  8:19pm
+# Modified :   1-Dec-2026  3:37pm
 #
 # Copyright © 2026 By Gary Ash All rights reserved.
 #*****************************************************************************************
@@ -22,7 +22,7 @@ alias ll="eza --long --all --git --group --group-directories-first --color=alway
 # App shortcuts
 #*****************************************************************************************
 alias edscripts='${VISUAL} /opt/geedbla'
-alias zshrc="${EDITOR} ${ZDOTDIR}/.zshenv ${ZDOTDIR}/options.zsh ${ZDOTDIR}/aliases.zsh ${ZDOTDIR}/functions.zsh ${ZDOTDIR}/television.zsh ${ZDOTDIR}/.zshrc;cleanhist"
+alias zshrc="${EDITOR} ${ZDOTDIR}/.zshenv ${ZDOTDIR}/.zprofile ${ZDOTDIR}/options.zsh ${ZDOTDIR}/aliases.zsh ${ZDOTDIR}/functions.zsh ${ZDOTDIR}/fzf.zsh ${ZDOTDIR}/.zshrc;cleanhist"
 
 #*****************************************************************************************
 # macOS system controls

@@ -37,7 +37,8 @@ The script resolves its own location, so the repository can live anywhere.
 > `/etc/zshenv`, create directories under `/opt`, and change your login shell
 > with `chsh`. It overwrites files in `~`, `~/Library/Preferences`, and
 > `~/Library/Developer/Xcode` — it never deletes anything at the destination,
-> but it does replace matching files.
+> but it does replace matching files, except an existing
+> `~/.config/git/config.local`.
 
 ## Repository Layout
 
@@ -64,7 +65,8 @@ The script resolves its own location, so the repository can live anywhere.
 4. `rsync`s `home/`, `xcode/`, `Script Libraries/`, `BBEdit/`, and
    `preferences/` into their destinations, preserving symlinks and excluding the
    `.gitkeep` placeholders, then restarts `cfprefsd` so the preference plists are
-   re-read from disk.
+   re-read from disk. `~/.config/git/config.local` is installed only when there
+   is none, so a Mac keeps the one it has.
 5. Installs Homebrew non-interactively if `brew` is not on `PATH`, then puts it
    on `PATH` for the rest of the run. Aborts if `brew` still is not usable, then
    runs `brew bundle` against [`brew/Brewfile`](brew/Brewfile) and re-checks it
@@ -77,9 +79,8 @@ The script resolves its own location, so the repository can live anywhere.
    skills into `~/.claude`. A clone failure only warns.
 7. Downloads the latest [`Gary-Ash/Prompt`](https://github.com/Gary-Ash/Prompt)
    and [`Gary-Ash/StartupBanner`](https://github.com/Gary-Ash/StartupBanner)
-   releases and installs the binaries into `/opt/bin`, where `.zshrc` and
-   `sysupdate` expect them. A download failure only warns — the shell still comes
-   up without them.
+   releases and installs the binaries into `/opt/bin`, where `.zshrc` expects
+   them. A download failure only warns — the shell still comes up without them.
 8. Registers the Homebrew `bash` and `zsh` in `/etc/shells` and sets zsh as the
    login shell via `chsh`.
 9. Creates the language environments the shell config expects — `/opt/venv`
@@ -88,7 +89,11 @@ The script resolves its own location, so the repository can live anywhere.
    `/opt/venv/python3` built from Homebrew's `python@3.14` — then puts the rbenv
    shims on `PATH` and activates the venv.
 10. Installs every gem in [`brew/gems.txt`](brew/gems.txt) and every package in
-    [`brew/python-packages.txt`](brew/python-packages.txt) into those environments rather than the system runtimes, then every global in`brew/npm-packages.txt`](brew/npm-packages.txt) into the Homebrew node prefix that `.zshenv` points `NODE_PATH` at, with `NPM_CONFIG_USERCONFIG`pointed at [`home/.config/npm/config`](home/.config/npm/config) so the
+    [`brew/python-packages.txt`](brew/python-packages.txt) into those
+    environments rather than the system runtimes, then every global in
+    [`brew/npm-packages.txt`](brew/npm-packages.txt) into the Homebrew node
+    prefix that `.zshenv` points `NODE_PATH` at, with `NPM_CONFIG_USERCONFIG`
+    pointed at [`home/.config/npm/config`](home/.config/npm/config) so the
     install honors the same npm config the shell does. Finally every extension in
     [`brew/gh-extensions.txt`](brew/gh-extensions.txt) is handed to `gh extension
     install`, one per invocation, under the `XDG_DATA_HOME` `.zshenv` exports.
@@ -115,40 +120,42 @@ live elsewhere:
 
 | Dependency | Referenced By | Notes |
 |------------|---------------|-------|
-| `/opt/geedbla` | `PATH`, `fpath`, Git filters, `update-dotfiles`, `sysupdate` | Script tree from [`Gary-Ash/Scripts`](https://github.com/Gary-Ash/Scripts) — cloned by `bootstrap.sh` |
+| `/opt/geedbla` | `PATH`, `fpath`, Git filters and the `logg` alias, `update-dotfiles`, `cleanup`, the startup banner image | Script tree from [`Gary-Ash/Scripts`](https://github.com/Gary-Ash/Scripts) — cloned by `bootstrap.sh` |
 | `/opt/bin/Prompt` | `.zshrc` prompt hook | Powerline-style prompt binary from [`Gary-Ash/Prompt`](https://github.com/Gary-Ash/Prompt) — latest release installed by `bootstrap.sh` |
-| `/opt/bin/startup-banner` | `.zshrc`, `sysupdate` | Terminal banner tool from [`Gary-Ash/StartupBanner`](https://github.com/Gary-Ash/StartupBanner) — latest release installed by `bootstrap.sh` |
+| `/opt/bin/startup-banner` | `.zshrc` | Terminal banner tool from [`Gary-Ash/StartupBanner`](https://github.com/Gary-Ash/StartupBanner) — latest release installed by `bootstrap.sh` |
 | `/opt/venv/ruby`, `/opt/venv/python3` | `.zshenv`, `.zprofile`, `functions.zsh` | `RBENV_ROOT` and the Python venv — created by `bootstrap.sh` |
 | Kaleidoscope | Git diff/merge tools, `.lldbinit`, `.pdbrc` | `ksdiff` must be on `PATH` |
+| SnippetsLab | `snippetslab` MCP server in `.claude.json` | Uses the `lab` helper inside `/Applications/SnippetsLab.app` |
+| `rex` | Claude Code `SessionStart` hook | The hook does nothing if `rex` is not installed |
 | `~/.config/git/allowed_signers` | `gpg.ssh.allowedSignersFile` | Excluded on purpose — see [Notes](#notes-and-exclusions) |
 
-Two directories are `.gitignore`d because they are separate clones:
+Three directories are `.gitignore`d as separate clones:
 
 - `home/.claude/plugins/marketplaces/`
 - `home/.claude/skills/github-cli-claude-skill/`
+- `home/.swt/`
 
 ## Homebrew Packages
 
-90 formulae, most of them libraries the tools below depend on, and 1 cask. npm globals are kept separately — see below.
+88 formulae, most of them libraries the tools below depend on, and 1 cask. npm globals are kept separately — see below.
 
 | Category | Packages |
 |----------|----------|
 | Shell | `zsh`, `bash`, `zsh-autosuggestions`, `zsh-completions`, `zshdb` |
 | Git | `git`, `gh`, `git-delta`, `git-lfs`, `libgit2`, `github-mcp-server` |
-| Diff / Review | `diffnav`, `tuicr` |
 | Search / Navigation | `ripgrep`, `fd`, `fzf`, `zoxide` |
-| File Utilities | `bat`, `eza`, `jq`, `rename`, `imagemagick` |
-| Languages | `python@3.14`, `python-packaging`, `node`, `rbenv` |
+| File Utilities | `bat`, `eza`, `jq`, `rename`, `imagemagick`, `cloc` |
+| Languages | `python@3.14`, `python-packaging`, `node`, `rbenv`, `ruby-build` |
 | Build | `cmake` |
 | Swift / Xcode | `swiftformat`, `swiftlint`, `swiftformat-for-xcode` (cask) |
 | Formatters / Linters | `shfmt`, `shellcheck`, `perltidy`, `uncrustify` |
 | Testing | `bats-core`, `googletest` |
-| Misc | `mole`, `sshpass`, `hello` |
+| Misc | `mole`, `sshpass` |
 
 Language package manifests, each installed by `bootstrap.sh` rather than by
-`brew bundle`: **147** gems (Jekyll, RuboCop, Solargraph, Sorbet, YARD, MCP),
-**35** pip packages (Black, pylint, flake8, mypy helpers, `python-lsp-server`,
-Rope), **4** npm globals (`@mermaid-js/mermaid-cli`, `bash-language-server`,
+`brew bundle`: **142** gems (Jekyll, RuboCop, Solargraph, the Sorbet runtime, YARD),
+**43** pip packages (Ruff, Black, pylint, flake8, mypy, pytest,
+`python-lsp-server`, Rope), **4** npm globals (`@mermaid-js/mermaid-cli`, `bash-language-server`,
 `jscpd`, `perlnavigator-server`), and **2** `gh` extensions (`dlvhdr/gh-dash`,
 `dlvhdr/gh-enhance`).
 
@@ -159,13 +166,13 @@ to `~/.cache`, and the split is by startup phase.
 
 | File | Loaded | Purpose |
 |------|--------|---------|
-| `.zshenv` | Every shell | XDG vars, locale, `EDITOR`/`VISUAL` (BBEdit), Node, Homebrew, Ruby, tool config paths |
+| `.zshenv` | Every shell | XDG vars, locale, `EDITOR`/`VISUAL` (BBEdit), Node, Homebrew, Ruby, Perl, tool config paths |
 | `.zprofile` | Login shells | `path` and `fpath` ordering, set after `path_helper` so it wins |
-| `.zshrc` | Interactive shells | Sources the modules below, completions, key bindings, autosuggestions, zoxide, prompt, banner |
+| `.zshrc` | Interactive shells | Sources the modules below, completions, key bindings, autosuggestions, fzf, zoxide, prompt, SSH key loading, and the banner (skipped in Terminal.app) |
 | `options.zsh` | via `.zshrc` | History, globbing, and completion `setopt` flags, `LS_COLORS`, and completion `zstyle`s |
 | `aliases.zsh` | via `.zshrc` | Command shortcuts |
 | `functions.zsh` | via `.zshrc` | Shell functions |
-| `fzf.zsh` | via `.zshrc` | Solarized fzf theme, `fd`-backed file discovery, `rgf` live ripgrep search, `ff` file picker, and the `^G` file widget |
+| `fzf.zsh` | via `.zshrc` | Solarized fzf theme, `fd`-backed file discovery, `rgf` live ripgrep search, `ff` file picker, Git, process, and SSH pickers, and the `^G` file and `^G^B` branch widgets |
 
 Completions for `npm` and `gh` are generated once and cached under
 `$XDG_CACHE_HOME/zsh/completions`, regenerated only when a cache file is
@@ -178,7 +185,7 @@ on every startup.
 | Name | Kind | Does |
 |------|------|------|
 | `update-dotfiles` | function | Runs the update script, then `cd`s into this repo |
-| `sysupdate` | function | Updates gh extensions, gems, pip, npm, and Homebrew; prunes caches; fixes `/Applications` ownership. Silent unless a command fails |
+| `cleanup` | function | Runs Mole's `clean`, `optimize`, `installer`, and `purge`, deletes `~/.npm`, then runs `cleanhist` |
 | `mkwip` / `workdone` | function | Create and tear down `~/Developer/WIP` |
 | `mkcd` | function | `mkdir -p` then `z` into it |
 | `cdf` | function | `cd` to the Finder insertion location |
@@ -187,8 +194,12 @@ on every startup.
 | `man` | function | Colorized `man` wrapper |
 | `cleanhist` | function | Delete the history file and re-exec the login shell |
 | `genuuid` | function | Lowercase UUID to the pasteboard with a notification (aliased as `uuid`) |
-| `ls` / `ll` | alias | `eza` with icons, Git status, and directory grouping |
-| `zshrc` | alias | Open every zsh config in the editor, then `cleanhist` |
+| `rgf` / `ff` | function | Live ripgrep search (also `fg` and `fgrep`) and file picker (also `ffiles`) |
+| `gb`, `gbd`, `gbD`, `gbrd`, `glf` | function | fzf pickers to switch, delete, force-delete, and remotely delete Git branches, and to browse history |
+| `fkill`, `fssh`, `fenv`, `fman`, `fdirs`, `zi` | function | fzf pickers for processes (`kill -9`), SSH hosts, environment variables, man pages, the directory stack, and zoxide directories |
+| `ls` / `ll` | alias | `eza` with icons and directory grouping; `ll` adds the long listing and Git status |
+| `edscripts` | alias | Open `/opt/geedbla` in `$VISUAL` |
+| `zshrc` | alias | Open the main zsh config files in the editor, then `cleanhist` |
 | `mute`, `volume*`, `afk`, `fix-finder` | alias | macOS system controls via `osascript` |
 | `show-all-files` / `hide-all-files` | alias | Toggle Finder hidden files |
 | `perms` | alias | `stat` showing symbolic and octal permissions |
@@ -198,17 +209,16 @@ on every startup.
 
 ## Git Configuration
 
-`~/.gitconfig` holds only the `diffnav` pager; the substance is in
-`~/.config/git/config`.
+The main configuration is `~/.config/git/config`; there is no `~/.gitconfig`.
 
-- **Identity** — `user.name` is set once in `~/.config/git/config`, the e-mail
-  address is not. Two includes at the bottom of that file supply it instead:
-  `config.local`, which is this machine's own file and is not part of this
-  repository, and `config.geedbla`, which an `includeIf` pulls in for anything
-  under `~/Developer/GeeDblA` so my own repositories are signed with my own
-  address. `user.useConfigOnly` is on, so a repository that matches neither
-  include refuses the commit rather than inventing a `username@hostname`
-  address.
+- **Identity** — `user.name` and `user.email` are set in `config.local`, which is
+  part of this repository and is included unconditionally at the bottom of
+  `config`, so it applies to every repository. `bootstrap.sh` never replaces an
+  existing one, so later changes to the repository copy have to be applied by
+  hand. It also sets `core.hooksPath` and the `gitmessage` commit template. A commented-out `includeIf` shows how to add
+  a separate configuration for a client repository. `user.useConfigOnly` is on,
+  so without a configured address Git refuses the commit rather than inventing a
+  `username@hostname` address.
 
 - **Signing** — SSH-format commit and tag signing with `~/.ssh/id_ed25519.pub`,
   `commit.gpgsign` and `tag.gpgsign` both on.
@@ -224,17 +234,18 @@ on every startup.
   `pruner`, `co-author`, and an explicitly named `nuke` that prompts first.
 - **Filters** — `lfs`, plus `plist` and `applescript` clean/smudge filters, with
   `textconv` for AppleScript, UTF-16, plists, and binaries.
-- **URL shorthands** — `gh:` and `gist:`.
+- **URL shorthands** — `gh:`, `gist:`, and `gl:`.
 
-`config.geedbla` sets `core.hooksPath` to `~/.config/git/hooks`, so my
-repositories share one copy of the hooks rather than each getting a snapshot at
-`git init` time. Editing a hook takes effect everywhere at once, and work that
-lives outside `~/Developer/GeeDblA` never sees them. There are two:
+`config.local` sets `core.hooksPath` to `~/.config/git/hooks`, so repositories
+share one copy of the hooks rather than each getting a snapshot at `git init`
+time. Editing a hook takes effect everywhere at once. These replace a
+repository's own `.git/hooks` unless it sets its own `core.hooksPath`. There are
+two:
 
 | Hook | Language | Behavior |
 |------|----------|----------|
-| `pre-commit` | Bash | Delegates to `pre-commit.d/format-source.sh`, which runs `swiftformat` on Swift and `uncrustify` on C/C++/Objective-C/Java staged files |
-| `commit-msg` | Perl | Enforces the 72-column convention and the `[BUG FIX]` / `[FEATURE]` / `[REFACTOR]` / `[TEST CODE]` / `[TIDY]` tags, reopening the editor (up to 5 attempts) so a bad message can be repaired in place |
+| `pre-commit` | Bash | Delegates to `pre-commit.d/format-source.sh`, which formats the staged content with `swiftformat` (Swift), `uncrustify` (C, C++, Objective-C, C#, Java), `perltidy` (Perl), `ruff` (Python), or `shfmt` (shell), leaving unstaged edits alone. It skips a formatter that is not installed, and removes the stray `//` line Xcode writes above a block comment header |
+| `commit-msg` | Perl | Enforces the 72-column convention and the `[BUG FIX]` / `[FEATURE]` / `[REFACTOR]` / `[REVERT]` / `[TEST CODE]` / `[TIDY]` tags, reopening the editor (up to 5 attempts) so a bad message can be repaired in place |
 
 ## Claude Code
 
@@ -242,10 +253,11 @@ The Claude Code configuration under `home/.claude/`. Caches, logs, transcripts,
 and the server-synced plugins are left out, and `.claude.json` is scrubbed of
 usage history and anything identifying the machine or account.
 
-- **`settings.json`** — Opus model, fullscreen TUI, empty commit/PR attribution,
-  a Perl status line, and a `Bash`/`Skill` permission allowlist.
-- **`mcp.json`** — the [sosumi.ai](https://sosumi.ai) MCP server (Apple developer
-  documentation).
+- **`settings.json`** — Opus model, auto permission mode with a permission
+  allowlist, fullscreen TUI, tap-to-talk voice input, empty commit/PR
+  attribution, a Perl status line, and a `rex` `SessionStart` hook.
+- **`.claude.json`** — kept at `home/.claude.json`; defines the `github`, `xcode`
+  (`xcrun mcpbridge`), and `snippetslab` MCP servers.
 - **`github-mcp-wrapper.sh`** — launches `github-mcp-server` read-only with a
   token pulled from the macOS Keychain via `gh auth token`, so no PAT is written
   to a config file.
@@ -265,9 +277,6 @@ repository. They are published in
 | `swift-concurrency` | `AvdLee/Swift-Concurrency-Agent-Skill` |
 | `swiftui-expert` | `AvdLee/SwiftUI-Agent-Skill` |
 
-The Swift Concurrency and SwiftUI reference material is also vendored under
-`home/.config/agents/skills/` for use outside Claude Code.
-
 ## Editors
 
 ### BBEdit
@@ -277,7 +286,7 @@ The `BBEdit/` tree mirrors the Application Support folder.
 | Folder | Contents |
 |--------|----------|
 | `Clippings/` | 174 snippets across C/C++, JavaScript, Perl, Python, Ruby, Shell, Swift |
-| `Text Filters/` | 8 filters — align assignments, align into columns, and format JSON, Perl, Python, Shell, Swift |
+| `Text Filters/` | 8 filters — align assignments, align into columns, double-quote, and format JSON, Perl, Python, Shell, Swift |
 | `Scripts/` | Box/heading/line comment builders, Smart New Line, license templates |
 | `Attachment Scripts/` | `documentWillSave` and `applicationWillSwitchOut` handlers |
 | `Language Modules/` | ARM64 assembly, ARM64 `objdump`, Zig |
@@ -288,11 +297,12 @@ The `BBEdit/` tree mirrors the Application Support folder.
 
 | Path | Contents |
 |------|----------|
-| `UserData/CodeSnippets/` | 56 snippets, mostly Swift/SwiftUI/UIKit |
-| `UserData/FontAndColorThemes/` | Solarized Dark and Light |
+| `UserData/CodeSnippets/` | 59 snippets: 43 Swift and 16 Objective-C |
+| `UserData/FontAndColorThemes/` | Solarized Dark and Light, Standard 2 |
 | `UserData/KeyBindings/` | `Default.idekeybindings` |
 | `UserData/IDETemplateMacros.plist` | File header template macros |
 | `UserData/xcdebugger/` | Shared breakpoints |
+| `UserData/XcodeSettings/` | Xcode settings bundle: defaults, shortcuts, breakpoints, and themes |
 
 ## CLI Tool Configuration
 
@@ -301,13 +311,13 @@ The `BBEdit/` tree mirrors the Application Support folder.
 | `bat` | `.config/bat/config` | Solarized dark, italics, zsh and Brewfile syntax mapping |
 | `eza` | `.config/eza/theme.yml` | Full Solarized theme for file kinds, permissions, and Git status |
 | `ripgrep` | `.config/rgrc.conf` | Solarized colors, hidden files, smart case, and Apple-specific types (`ib`, `strings`, `xcconfig`, `plist`, `modulemap`, `swiftinterface`) |
-| `tuicr` | `.config/tuicr/config.toml` | Side-by-side review, Solarized light/dark following the system, custom comment types |
-| `diffnav` | `.config/diffnav/config.yml` | Side-by-side, 30-column file tree, Nerd Font status icons |
-| `gh`, `gh-dash` | `.config/gh/`, `.config/gh-dash/` | CLI and dashboard settings |
+| `ghostty` | `.config/ghostty/config` | Selenized Dark, PragmataPro Mono Liga, tabbed title bar |
+| `gh` | `.config/gh/` | CLI settings and GitHub host configuration |
+| `homebrew` | `.config/homebrew/trust.json` | Trusted taps and formulae |
 | `swiftformat` | `.config/.swiftformat` | Swift 6 mode, 4-space tabs, `--self remove`, organized declarations by visibility |
 | `swift-format` | `.config/.swift-format.json` | 100-column lines, 4-space indent, 20 of 23 rules off |
-| `black`, `pycodestyle` | `.config/black`, `.config/pycodestyle` | 200-column lines |
-| `perltidy`, `uncrustify` | `.config/.perltidyrc`, `.config/.uncrustify` | Perl and C-family formatting |
+| `ruff`, `pycodestyle` | `.config/ruff/ruff.toml`, `.config/pycodestyle` | 200-column lines |
+| `perltidy`, `uncrustify` | `.config/perltidy/perltidyrc`, `.config/.uncrustify` | Perl and C-family formatting |
 | `sourcekit-lsp` | `.config/sourcekit-lsp/config.json` | Background indexing and preparation |
 | `solargraph` | `.config/.solargraph.yml` | Ruby language server |
 | `npm` | `.config/npm/config` | Cache redirected to `~/.cache/npm` |

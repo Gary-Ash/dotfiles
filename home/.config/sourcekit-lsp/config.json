@@ -1,7 +1,7 @@
 {
   "backgroundIndexing": true,
-  "backgroundPreparationMode": "enabled"
-  swiftPM : {
-	configuration: "debug",
+  "backgroundPreparationMode": "enabled",
+  "swiftPM": {
+    "configuration": "debug"
   }
 }
