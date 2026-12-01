@@ -26,20 +26,8 @@ brew "ncurses"
 brew "readline"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Mozilla CA certificate store
-brew "ca-certificates"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@4"
-# C library implementing the SSH2 protocol
-brew "libssh2"
-# Port of http_parser to llparse
-brew "llhttp"
-# C library of Git core methods that is re-entrant and linkable
-brew "libgit2"
 # Regular expressions library
 brew "oniguruma"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Bash Automated Testing System
@@ -48,10 +36,20 @@ brew "bats-core"
 brew "brotli"
 # Asynchronous DNS library
 brew "c-ares"
+# Mozilla CA certificate store
+brew "ca-certificates"
 # Statistics utility to count lines of code
 brew "cloc"
 # Cross-platform make
 brew "cmake"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@4"
+# C library implementing the SSH2 protocol
+brew "libssh2"
+# Port of http_parser to llparse
+brew "llhttp"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -136,6 +134,8 @@ brew "sqlite"
 brew "uvwasi"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Indents and reformats Perl scripts to make them easier to read
 brew "perltidy"
 # Package compiler and linker metadata toolkit

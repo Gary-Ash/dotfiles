@@ -1,6 +1,7 @@
 ast_serialize
 astroid
 autopep8
+black
 click
 dill
 docstring-to-markdown
