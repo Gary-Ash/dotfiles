@@ -6,7 +6,7 @@
 #
 # Author   :  Gary Ash <gary.ash@icloud.com>
 # Created  :  24-Mar-2026  3:30pm
-# Modified :  11-Nov-2026  8:29pm
+# Modified :   3-Dec-2026  3:53pm
 #
 # Copyright © 2026 By Gary Ash All rights reserved.
 #*****************************************************************************************
@@ -36,14 +36,13 @@ _load_completion() {
 	local file="$_comp_cache/$1.zsh"
 	shift
 	if [[ ! -s $file || -n $file(#qN.mh+168) ]]; then
-		"$@" >| "$file" 2>/dev/null
+		"$@" >|"$file" 2>/dev/null
 	fi
 	source "$file"
 }
 
-
 _load_completion npm npm completion
-_load_completion gh  gh completion -s zsh
+_load_completion gh gh completion -s zsh
 
 #*****************************************************************************************
 # Key mapping and editing setup
@@ -58,12 +57,12 @@ zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
 
 bindkey -e
-bindkey "^[[H"    beginning-of-line
-bindkey "^[[F"    end-of-line
-bindkey "^[[A"    up-line-or-search
-bindkey "^[[B"    down-line-or-search
-bindkey "^[[3~"   delete-char
-bindkey "^O"      my-sudolast-cmd_widget
+bindkey "^[[H" beginning-of-line
+bindkey "^[[F" end-of-line
+bindkey "^[[A" up-line-or-search
+bindkey "^[[B" down-line-or-search
+bindkey "^[[3~" delete-char
+bindkey "^O" my-sudolast-cmd_widget
 
 #*****************************************************************************************
 # Autosuggestions
@@ -83,7 +82,6 @@ source <(fzf --zsh)
 #*****************************************************************************************
 # Setup Zoxide directory changer
 #*****************************************************************************************
-_ZO_DATA_DIR="$HOME/Library/Application Support"
 eval "$(zoxide init zsh)"
 
 #*****************************************************************************************
