@@ -210,7 +210,7 @@
 	<key>HiddenLanguageCodes</key>
 	<array/>
 	<key>InfoPanelSelectedTab</key>
-	<string>info</string>
+	<string>textStatistics</string>
 	<key>InsertionPointCursorType</key>
 	<integer>0</integer>
 	<key>KeepHistoricalBackups</key>

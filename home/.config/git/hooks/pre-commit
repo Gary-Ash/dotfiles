@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
+set -euo pipefail
 basedir=$(dirname "$0")
 "$basedir"/pre-commit.d/format-source.sh
+/opt/geedbla/scripts/generate-gitkeep.sh
+git add -A -- ':(glob)**/.gitkeep'

@@ -82,8 +82,6 @@ brew "googletest"
 brew "hdrhistogram_c"
 # Performance-portable, length-agnostic SIMD with runtime dispatch
 brew "highway"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@78"
 # JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
 # Open h.265 video codec implementation

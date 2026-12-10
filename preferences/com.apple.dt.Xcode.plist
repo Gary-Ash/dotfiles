@@ -77,16 +77,16 @@
 	<key>DVTWorkspaceRecipeLastUsedDates</key>
 	<data>
 	eyI2RjNBMUEyOC1DNUE5LTU2NEQtQkFGQy04ODkwQzAzNTVGNkMiOjgxNjkyMjU3NC4x
-	NTkxNTYsIjhFNDNEODFFLUQ4QzUtNTE1Qi05NkE4LTg5OTAzODVDOUQzOSI6ODE1MzQz
-	ODQ2LjU5ODAxMSwiMThEQkJFREUtQ0FBOS01NkZCLTk2NzYtNTdBQkFCODE4NTBDIjo4
+	NTkxNTYsIjhFNDNEODFFLUQ4QzUtNTE1Qi05NkE4LTg5OTAzODVDOUQzOSI6ODE4NDU2
+	MjM5LjEyNDQxNCwiMThEQkJFREUtQ0FBOS01NkZCLTk2NzYtNTdBQkFCODE4NTBDIjo4
 	MTUzNDM3OTMuNTM1MDM2LCJEQjVCMDA0Qi1FNjgyLTU1RDgtOTU1MS01MUVENzc2OTU1
 	NjMiOjgxNjkyMzIwMC43MTk1NzJ9
 	</data>
 	<key>DVTWorkspaceThemeSettings</key>
 	<data>
 	eyJkYXJrIjp7InNhdmVkUmVjaXBlIjp7Il8wIjoiREI1QjAwNEItRTY4Mi01NUQ4LTk1
-	NTEtNTFFRDc3Njk1NTYzIn19LCJsaWdodCI6eyJzYXZlZFJlY2lwZSI6eyJfMCI6IjZG
-	M0ExQTI4LUM1QTktNTY0RC1CQUZDLTg4OTBDMDM1NUY2QyJ9fX0=
+	NTEtNTFFRDc3Njk1NTYzIn19LCJsaWdodCI6eyJzYXZlZFJlY2lwZSI6eyJfMCI6IjhF
+	NDNEODFFLUQ4QzUtNTE1Qi05NkE4LTg5OTAzODVDOUQzOSJ9fX0=
 	</data>
 	<key>IDEAppStatisticsRunDestinationPlatform</key>
 	<dict>
@@ -191,6 +191,12 @@
 	<true/>
 	<key>IDEPlatformsFirstLaunchSelected-xros</key>
 	<false/>
+	<key>IDEProductsUISelectedInspector</key>
+	<integer>-8552023710757241081</integer>
+	<key>IDEProductsViewControllerSelectedProductSectionIdentifier</key>
+	<string>Xcode.ProductsWindow.ProductSection.Row.Archives</string>
+	<key>IDEProductsViewControllerSourceListSplitPosition</key>
+	<real>167.5</real>
 	<key>IDEReadOnlyItemsManagerAutomaticallyUnlockFiles</key>
 	<true/>
 	<key>IDEScratchProject - NSNavPanelExpandedSizeForSaveMode</key>
